@@ -23,6 +23,12 @@ If edge geometry clamps a bevel, model the curve with offset rings. For radius `
 - Keep the cut in its input orientation. For a facing direction in an inspection view, orient a separate copy using a landmark and a proper rotation. The generic GLB export contains positions and normals. When the target needs source surface artwork, clip the original faces against the reported plane and interpolate UVs and normals at the intersections.
 - Verify that retained vertices lie on the chosen side, rerun on identical inputs and compare bytes, and record the open section. For symmetric closed fixtures, check the retained volume against half the input. Check watertightness when the requested output is a closed solid.
 
+## Make an adjustable bas-relief
+
+- Start from a baked front-facing GLB with the face in XY and depth along +Z. Run `symmetry-cut relief face.glb --preset C --output-dir ./relief-c`. Choose A for 2 mm, B for 3.5 mm with even scaling, C for 3.5 mm with more room for low contours, or D for 5 mm.
+- Override the width, peak depth, and curve with `--width-mm`, `--depth-mm`, and `--curve-strength`. Zero curve strength is linear. Keep lighting, framing, width, and the source mesh fixed when comparing depths in Sculta.
+- Use the textured half when the relief needs the source artwork. Compare the output bounds and material assignments against `relief.json` and the input. Check that indices, UVs, and embedded image bytes survive, and that repeated relief exports match for identical inputs and options. [Command and tests](https://github.com/bayfitt/fruit-icon-language/tree/main/tools/symmetry-cut#make-a-button-relief).
+
 ## Select and verify the tools
 
 - Pin the executable or source revision. Sculta, formerly Forma, provides polygon extrusion, bevels, transforms, multiple-part export, and CPU previews. With v0.4.7, run `sculta eval --strict --scene --out control.glb control.sculta` and `sculta render --scene --camera frame.json --out preview.png control.sculta`. Reuse the camera file across states. Check the CLI and format support for the version you pin. [CLI reference](https://github.com/wrong-nebula/sculta/blob/v0.4.7/docs/reference/cli.md), [geometry and format reference](https://github.com/wrong-nebula/sculta/blob/v0.4.7/docs/reference/language-and-formats.md).
