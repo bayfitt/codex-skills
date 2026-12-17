@@ -1,6 +1,6 @@
 ---
 name: headless-3d-controls
-description: Build and verify physical button geometry and reusable 3D UI assets from flat artwork. Use for plunger and socket studies, same-camera press comparisons, and headless mesh or render tool selection.
+description: Build and verify physical button geometry and reusable 3D UI assets from artwork or sourced meshes. Use for plunger and socket studies, symmetry cuts, same-camera press comparisons, and headless mesh or render tool selection.
 ---
 
 # Headless 3D Controls
@@ -14,6 +14,12 @@ Use one parametric assembly to generate each control and its press states. Save 
 3. Map flat artwork onto the face through UVs or assign multicolor material regions before lighting. Use a fixed camera, panel, and lights for the rest and pressed states. Translate the cap along the plunge axis. Set the pressed stop relative to the panel surface. If the design calls for an indicator, position a small emissive area inside the well away from the label.
 
 If edge geometry clamps a bevel, model the curve with offset rings. For radius `r`, let angle `a` sweep from zero at the skirt to π/2 at the face. Inset each ring by `r * (1 - cos(a))` and raise it by `r * sin(a)`. Keep winding and the starting seam consistent. Check that every ring stays simple and preserves the outline's components and holes before connecting the rings. Use the same outline for both ends of the straight skirt.
+
+## Slice a sourced model
+
+- Record the original model URL, author, license, and asset digest. Select a license that permits geometry edits. Use the source's supported download API and retain attribution with the derived file. [Sketchfab Download API guidelines](https://sketchfab.com/developers/download-api/guidelines), [Poly Haven license](https://polyhaven.com/license).
+- Sample triangles by surface area using a fixed sequence. Reflect those points across candidate planes and score closest-surface error. Test principal and world axes, then refine the plane angle and offset. Surface covariance works on open scans. Record the winning normal, a point on the plane, error, coordinate frame, and sample count. Check near ties and use a semantic landmark to set the viewing direction.
+- Clip triangles at the plane. Interpolate UVs and normals at edge intersections when retaining the source material. Rotate the surviving half into the intended view with a proper rotation. Validate that every retained vertex is on the kept side and that the cut repeats on the pinned inputs. Record open boundaries explicitly. Check watertightness when the requested output is a closed solid.
 
 ## Select and verify the tools
 
